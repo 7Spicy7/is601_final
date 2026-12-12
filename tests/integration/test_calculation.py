@@ -7,6 +7,7 @@ from app.models.calculation import (
     Subtraction,
     Multiplication,
     Division,
+    Modulus
 )
 
 # Helper function to create a dummy user_id for testing.
@@ -59,6 +60,25 @@ def test_division_by_zero():
     division = Division(user_id=dummy_user_id(), inputs=inputs)
     with pytest.raises(ValueError, match="Cannot divide by zero."):
         division.get_result()
+
+def test_modulus_get_result():
+    """
+    Test that Modulus.get_result returns the correct quotient.
+    """
+    inputs = [21, 8, 2]
+    modulus = Modulus(user_id=dummy_user_id(), inputs=inputs)
+    # Expected: 21 % 8 % 2 = 1
+    result = modulus.get_result()
+    assert result == 1, f"Expected 1, got {result}"
+
+def test_modulus_by_zero():
+    """
+    Test that Modulus.get_result raises ValueError when dividing by zero.
+    """
+    inputs = [50, 0, 5]
+    modulus = Modulus(user_id=dummy_user_id(), inputs=inputs)
+    with pytest.raises(ValueError, match="Cannot divide by zero."):
+        modulus.get_result()
 
 def test_calculation_factory_addition():
     """
@@ -115,6 +135,20 @@ def test_calculation_factory_division():
     # Expected: 100 / 2 / 5 = 10
     assert isinstance(calc, Division), "Factory did not return a Division instance."
     assert calc.get_result() == 10, "Incorrect division result."
+
+def test_calculation_factory_modulus():
+    """
+    Test the Calculation.create factory method for modulus.
+    """
+    inputs = [100, 2, 5]
+    calc = Calculation.create(
+        calculation_type='modulus',
+        user_id=dummy_user_id(),
+        inputs=inputs,
+    )
+    # Expected: 21 % 8 % 2 = 1
+    assert isinstance(calc, Modulus), "Factory did not return a Modulus instance."
+    assert calc.get_result() == 1, "Incorrect modulus result."
 
 def test_calculation_factory_invalid_type():
     """

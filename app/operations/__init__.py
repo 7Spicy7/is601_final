@@ -118,3 +118,22 @@ def divide(a: Number, b: Number) -> float:
     # Perform division of a by b and return the result as a float
     result = a / b
     return result
+
+def modulus(a: Number, b: Number) -> float:
+    """
+    Does division stuff, a is the dividend, b is the divisor, but because it's modulus, gives the remainder.
+    Example:
+
+    a: 2
+    b: 3
+    Result: 2
+
+    a: 9
+    b: 4
+    Result: 1
+    """
+    if b == 0:
+        raise ValueError("Cannot divide by zero!")
+    
+    result = a % b
+    return result
